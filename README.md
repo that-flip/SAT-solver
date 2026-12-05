@@ -8,7 +8,7 @@ $$
 v =
 \begin{cases}
 1 & \text{if } v \in U (v=u) \\
-0 & \text{if } v \notin U (v=w) \\
+0 & \text{if } v \notin U (v=w)
 \end{cases}
 $$
 *e* represents the edges that connect *uw*.
