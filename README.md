@@ -22,10 +22,10 @@ e=\begin{cases}
 \end{cases}
 $$
 
-##CNF encoding
+## CNF encoding
 
-##User documentation
+## User documentation
 
-##Instances
+## Instances
 
-##Experiments
+## Experiments
