@@ -6,7 +6,7 @@ The problem deals with a 2*n*-node, $n \in \mathbf{N}$ undirected graph G(*V*,*E
 The variables used are *v* and *e*. *v* represents the vertices as a Boolean expression.
 
 $$
-v =
+x_v =
 \begin{cases}
 1, & \text{if } v \in U (v=u) \\
 0, & \text{if } v \in W (v=w)
@@ -16,7 +16,7 @@ $$
 *e* represents the edges that connect *uw*.
 
 $$
-e=\begin{cases}
+y_e=\begin{cases}
 1, &\text{if } e=uw \\
 0, &\text{otherwise }
 \end{cases}
