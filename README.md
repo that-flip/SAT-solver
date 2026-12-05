@@ -23,6 +23,13 @@ y_e=\begin{cases}
 $$
 
 ## CNF encoding
+The constraints of the problem are:
+(1) there must be exactly *n*-nodes in each set *U*, *W*
+<!--write it in CNF-->
+(2) the edges that connect $u \in U$ and $w \in W$ contribute to the count of *k*
+<!--write it in CNF-->
+(3) the number of edges that connect $u \in U$ and $w \in W$ is at most *k*, i.e. $k \leq|E|$
+<!--write it in CNF-->
 
 ## User documentation
 
