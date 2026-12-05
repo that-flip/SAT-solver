@@ -5,11 +5,11 @@ The problem deals with a 2*n*-node, $n \in \mathbf{N}$ undirected graph G(*V*,*E
 
 The variables used are *v* and *e*. *v* represents the vertices as a Boolean expression.
 $\usepackage{amsfonts}$
-$\begin{equation*}$
-$v=\begin{cases}
+$\begin{equation*}
+v=\begin{cases}
           1 \quad &\text{if} \, v \in U (v=u) \\
           0 \quad &\text{if} \, v \notin U (v=w) \\
-     \end{cases}$
+     \end{cases}
 $\end{equation*}$
 *e* represents the edges that connect *uw*.
 $\begin{equation*}
