@@ -44,15 +44,38 @@ $(\neg x_{i} \lor \neg x_{j} \lor \neg y_e) \land (x_{i} \lor x_{j} \lor \neg y_
 To represent an edge that connects the two sets *U* and *V*, define 
 
 ## User documentation
-Input: The user inputs *V*, the set of vertices, *E*, the set of all possible edges as ordered pairs, and *k*, the max number of edges connecting the sets *U* and *V*.
+Input: The user inputs *V*, the set of vertices, *E*, the set of all possible edges as ordered pairs, and *k*, the max number of edges connecting the sets *U* and *W*.
 
 Output: The code should output whether the case they gave is satisfiable or unsatisfiable.
 
 ## Instances
 Human-analyzable satisfiable case: (this should return satisfiable if I was able to figure out how to do the code sorry)
+
 *V* = {1,2,3,4,5,6}
 
+*U* = {1,2,3}
+
+*W* = {4,5,6}
+
+*E* = {(1,2), (1,3), (2,3), (3,4), (4,5), (4,6), (5,6)}
+
+*k* = 2
+
+Then, only the edge *e* = (2,3) connects *U* and *W* so the problem is satisfiable because $1 \leq 2=k$.
+
 Human-analyzable unsatisfiable case:
+
+Using the same set of vertices *V* = {1,2,3,4,5,6}
+
+*U* = {1,4,5}
+
+*W* = {2,3,6}
+
+*E* = {(1,2), (1,3), (2,3), (3,4), (4,5), (4,6), (5,6)}
+
+*k* = 2
+
+Then, the edges that connect the two sets are {(1,2), (1,3), (3,4), (4,6), (5,6)}. This set of connecting edges has size 5 and $5 \nleq 2$ and therefore, this case is unsatisfiable.
 
 Quick satisfiable case
 ## Experiments
