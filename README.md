@@ -3,13 +3,13 @@ Repository for logic SAT-project
 ## Graph partitioning problem description
 The problem deals with a 2*n*-node, $n \in \mathbf{N}$ undirected graph G(*V*,*E*), where *V* is the vertices (nodes) and *E* is the edges on the graph. We are asked to determine whether it is possible to partition the graphs nodes into two disjoint sets of size *n*, *U* and *W*, where the total number of distinct edges *E* that connects node $u \in U$ to a node $w \in W$ is a most *k*. i.e. $k \leq|E|$
 
-The variables used are *v* and *e*. *v* represents the vertices as a Boolean expression.
+The variables used are *v* and *e*. *i* represents a vertex.
 
 $$
-x_v =
+x_i =
 \begin{cases}
-1, & \text{if } v \in U (v=u) \\
-0, & \text{if } v \in W (v=w)
+1, & \text{if } i \in U (i=u) \\
+0, & \text{if } i \in W (i=w)
 \end{cases}
 $$
 
@@ -24,11 +24,23 @@ $$
 
 ## CNF encoding
 The constraints of the problem are:
+
 (1) there must be exactly *n*-nodes in each set *U*, *W*
-<!--write it in CNF-->
-(2) the number of edges that connect $u \in U$ and $w \in W$ is at most *k*, i.e. $k \leq|E|$
-This requires the CNF:
+This means that $\sum_{i=1}^{2n} x_i = n$. To represent this in Python, define the variable
+
+$$
+s_{i,j}=\begin{cases}
+1, &\text{if for the first i vertices } x_i, j \text{ vertices are true} \\
+0, &\text{otherwise }
+\end{cases}
+$$
+
+with the recurrence relation $s_{i,j} \iff (s_{i-1,j} \lor (x_i \land s_{i-1,j-1})$. This means <!--meaning--> and becomes four CNFs: <!--CNFs-->
+
+(2) the number of edges that connect $u \in U$ and $w \in W$ is at most *k*, i.e. $k \leq|E|$.
+This is represented by the relation <!--add relation-->, which translates to the CNF:
 $(\neg x_{v1} \lor \neg x_{v2} \lor \neg y_e) \land (x_{v1} \lor x_{v2} \lor \neg y_e) \land (x_{v1} \lor \neg x_{v2} \lor y_e) \land (\neg x_{v1} \lor x_{v2} \lor y_e)$
+In Python, this can be represented as: <!--add how translated to python-->
 
 ## User documentation
 
