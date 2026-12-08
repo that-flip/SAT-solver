@@ -26,10 +26,9 @@ $$
 The constraints of the problem are:
 (1) there must be exactly *n*-nodes in each set *U*, *W*
 <!--write it in CNF-->
-(2) the edges that connect $u \in U$ and $w \in W$ contribute to the count of *k*
-<!--write it in CNF-->
-(3) the number of edges that connect $u \in U$ and $w \in W$ is at most *k*, i.e. $k \leq|E|$
-<!--write it in CNF-->
+(2) the number of edges that connect $u \in U$ and $w \in W$ is at most *k*, i.e. $k \leq|E|$
+This requires the CNF:
+$(\neg x_{v1} \lor \neg x_{v2} \lor \neg y_e) \land (x_{v1} \lor x_{v2} \lor \neg y_e) \land (x_{v1} \lor \neg x_{v2} \lor y_e) \land (\neg x_{v1} \lor x_{v2} \lor y_e)$
 
 ## User documentation
 
