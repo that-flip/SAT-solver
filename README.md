@@ -35,15 +35,24 @@ s_{i,j}=\begin{cases}
 \end{cases}
 $$
 
-with the recurrence relation $s_{i,j} \iff (s_{i-1,j} \lor (x_i \land s_{i-1,j-1})$. This means <!--meaning--> and becomes four CNFs: <!--CNFs-->
+Therefore, the sum is true $\iff S_{2n,n}=1 \text{ and } S_{2n,n+1}=0$ with the relation $s_{i,j} \iff (s_{i-1,j} \lor (x_i \land s_{i-1,j-1})$. This relation is a tautology that means there is j true variables in the previous i-1 variables or the current variable is true and there is j-1 true variables in the previous variables. This becomes the CNF: $(s_{i,j} \lor \neg s_{i-1,j}) \land (s_{i,j} \lor \neg x_i \lor \neg s_{i-1,j-1}) \land (\neg s_{i,j} \lor s_{i-1,j} \lor x_i) \land (\neg s_{i,j} \lor s_{i-1,j} \lor s_{i-1,j-1})$.
 
 (2) the number of edges that connect $u \in U$ and $w \in W$ is at most *k*, i.e. $k \leq|E|$.
-This is represented by the relation <!--add relation-->, which translates to the CNF:
-$(\neg x_{v1} \lor \neg x_{v2} \lor \neg y_e) \land (x_{v1} \lor x_{v2} \lor \neg y_e) \land (x_{v1} \lor \neg x_{v2} \lor y_e) \land (\neg x_{v1} \lor x_{v2} \lor y_e)$
-In Python, this can be represented as: <!--add how translated to python-->
+This is represented by the CNF:
+$(\neg x_{i} \lor \neg x_{j} \lor \neg y_e) \land (x_{i} \lor x_{j} \lor \neg y_e) \land (x_{i} \lor \neg x_{j} \lor y_e) \land (\neg x_{i} \lor x_{j} \lor y_e)$.
+
+To represent an edge that connects the two sets *U* and *V*, define 
 
 ## User documentation
+Input: The user inputs *V*, the set of vertices, *E*, the set of all possible edges as ordered pairs, and *k*, the max number of edges connecting the sets *U* and *V*.
+
+Output: The code should output whether the case they gave is satisfiable or unsatisfiable.
 
 ## Instances
+Human-analyzable satisfiable case: (this should return satisfiable if I was able to figure out how to do the code sorry)
+*V* = {1,2,3,4,5,6}
 
+Human-analyzable unsatisfiable case:
+
+Quick satisfiable case
 ## Experiments
